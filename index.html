@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#0b1220">
+<title>Stok Akun eFootball</title>
+<style>
+:root{
+  --bg:#0b1220;--panel:#121b2e;--panel2:#18233b;--line:#24314f;
+  --text:#e8edf7;--muted:#8d9ab5;--accent:#22c55e;--accent2:#16a34a;
+  --warn:#f59e0b;--danger:#ef4444;--blue:#3b82f6;--r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.hidden{display:none!important}
+
+/* ---------- PIN ---------- */
+#gate{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 50% 20%,#14305a 0,var(--bg) 65%);z-index:50}
+.gate-box{width:100%;max-width:320px;text-align:center}
+.gate-box .logo{font-size:44px;margin-bottom:8px}
+.gate-box h1{font-size:20px;margin-bottom:6px}
+.gate-box p{color:var(--muted);font-size:13px;margin-bottom:22px;min-height:18px}
+.dots{display:flex;gap:14px;justify-content:center;margin-bottom:26px}
+.dots span{width:14px;height:14px;border-radius:50%;border:2px solid var(--muted);transition:.15s}
+.dots span.on{background:var(--accent);border-color:var(--accent)}
+.dots.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pad button{height:62px;border-radius:50%;background:var(--panel2);font-size:22px;font-weight:600;border:1px solid var(--line)}
+.pad button:active{background:var(--line)}
+.pad .ghost{background:none;border:0;font-size:15px;color:var(--muted)}
+
+/* ---------- Layout ---------- */
+header{position:sticky;top:0;z-index:10;background:rgba(11,18,32,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 14px 10px}
+.top{display:flex;align-items:center;gap:10px}
+.top h1{font-size:17px;flex:1}
+.top h1 small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.icon-btn{width:38px;height:38px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 6px;text-align:center}
+.stat b{display:block;font-size:15px}
+.stat span{font-size:10.5px;color:var(--muted)}
+.tools{display:flex;gap:8px;margin-top:10px}
+.tools input,.tools select{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 11px;outline:none}
+.tools input{flex:1;min-width:0}
+.tools input:focus,.tools select:focus{border-color:var(--blue)}
+.chips{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
+.chip{padding:6px 12px;border-radius:99px;background:var(--panel);border:1px solid var(--line);font-size:13px;white-space:nowrap;color:var(--muted)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#04210f;font-weight:600}
+main{padding:14px;padding-bottom:100px;max-width:1100px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.thumb{position:relative;aspect-ratio:16/10;background:#0a0f1a;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .noimg{display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);font-size:28px}
+.badge{position:absolute;top:7px;left:7px;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:.3px}
+.b-tersedia{background:var(--accent);color:#04210f}
+.b-booking{background:var(--warn);color:#2b1a00}
+.b-terjual{background:var(--danger);color:#fff}
+.count{position:absolute;bottom:7px;right:7px;background:rgba(0,0,0,.65);font-size:11px;padding:2px 7px;border-radius:6px}
+.card.sold .thumb img{filter:grayscale(.8) brightness(.6)}
+.info{padding:10px 11px 11px;display:flex;flex-direction:column;gap:4px;flex:1}
+.info h3{font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.price{color:var(--accent);font-weight:700;font-size:15px}
+.desc{color:var(--muted);font-size:12.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.empty{text-align:center;color:var(--muted);padding:60px 20px;line-height:1.6}
+.empty b{display:block;font-size:40px;margin-bottom:6px}
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;background:var(--accent);color:#04210f;font-size:30px;font-weight:700;box-shadow:0 8px 24px rgba(34,197,94,.35);z-index:20}
+
+/* ---------- Sheet / modal ---------- */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+@media(min-width:700px){.overlay{align-items:center}}
+.sheet{background:var(--panel);width:100%;max-width:560px;max-height:92vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));animation:up .2s ease-out}
+@media(min-width:700px){.sheet{border-radius:18px}}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sheet-head h2{flex:1;font-size:17px}
+label.f{display:block;font-size:12.5px;color:var(--muted);margin:12px 0 5px}
+.in{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none}
+.in:focus{border-color:var(--blue)}
+textarea.in{min-height:110px;resize:vertical;line-height:1.45}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{flex:1;padding:8px 4px;border-radius:8px;font-size:13px;color:var(--muted)}
+.seg button.on[data-v=tersedia]{background:var(--accent);color:#04210f;font-weight:600}
+.seg button.on[data-v=booking]{background:var(--warn);color:#2b1a00;font-weight:600}
+.seg button.on[data-v=terjual]{background:var(--danger);color:#fff;font-weight:600}
+.pics{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.pic{position:relative;aspect-ratio:1;border-radius:9px;overflow:hidden;background:var(--bg);border:1px solid var(--line)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic .x{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.75);color:#fff;font-size:13px;line-height:22px}
+.pic .cover{position:absolute;bottom:3px;left:3px;font-size:9px;background:var(--accent);color:#04210f;padding:1px 5px;border-radius:4px;font-weight:700}
+.add-pic{aspect-ratio:1;border-radius:9px;border:2px dashed var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);font-size:24px}
+.add-pic small{font-size:10px}
+.btn{display:block;width:100%;padding:13px;border-radius:12px;font-weight:700;margin-top:18px;background:var(--accent);color:#04210f}
+.btn.sec{background:var(--panel2);color:var(--text);border:1px solid var(--line);margin-top:10px;font-weight:600}
+.btn.del{background:none;color:var(--danger);border:1px solid rgba(239,68,68,.4);margin-top:10px;font-weight:600}
+.btn:disabled{opacity:.5}
+.hint{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.4}
+
+/* ---------- Detail ---------- */
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin:0 -16px 12px;padding:0 16px;scrollbar-width:none}
+.gal img{flex:0 0 88%;max-height:280px;object-fit:contain;background:#000;border-radius:12px;scroll-snap-align:center}
+.gal img:only-child{flex-basis:100%}
+.dtitle{font-size:18px;margin-bottom:4px}
+.dmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.dmeta .badge{position:static}
+.dmeta .price{font-size:19px}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.box h4{font-size:11.5px;color:var(--muted);font-weight:500;margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px}
+.box p{white-space:pre-wrap;line-height:1.5;font-size:14px;word-break:break-word}
+.small{font-size:11.5px;color:var(--muted)}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.btn-row .btn{margin-top:0}
+
+/* ---------- Lightbox ---------- */
+#lb{position:fixed;inset:0;background:#000;z-index:60;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+#lb img{max-width:100%;max-height:100%;object-fit:contain}
+#lb .lb-close{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:20px}
+#lb .lb-n{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#ccc;font-size:13px}
+#lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;color:#fff;font-size:30px;background:rgba(255,255,255,.08)}
+#lb .prev{left:0;border-radius:0 10px 10px 0}#lb .next{right:0;border-radius:10px 0 0 10px}
+
+/* ---------- Menu & toast ---------- */
+.menu-item{display:flex;align-items:center;gap:12px;width:100%;padding:14px 4px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+.menu-item span{font-size:20px;width:28px;text-align:center}
+.menu-item small{display:block;color:var(--muted);font-size:12px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#f1f5f9;color:#0b1220;padding:10px 16px;border-radius:10px;font-size:13.5px;font-weight:600;z-index:80;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center}
+#toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<!-- ===== PIN GATE ===== -->
+<div id="gate">
+  <div class="gate-box">
+    <div class="logo">⚽</div>
+    <h1 id="gateTitle">Masukkan PIN</h1>
+    <p id="gateMsg"></p>
+    <div class="dots" id="dots"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="pad" id="pad"></div>
+  </div>
+</div>
+
+<!-- ===== APP ===== -->
+<div id="app" class="hidden">
+  <header>
+    <div class="top">
+      <h1>Stok Akun eFootball<small id="sub">—</small></h1>
+      <button class="icon-btn" id="btnMenu" aria-label="Menu">☰</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="sAll">0</b><span>Total</span></div>
+      <div class="stat"><b id="sReady">0</b><span>Tersedia</span></div>
+      <div class="stat"><b id="sSold">0</b><span>Terjual</span></div>
+      <div class="stat"><b id="sVal">0</b><span>Nilai stok</span></div>
+    </div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Cari judul, deskripsi, kontak…">
+      <select id="sort">
+        <option value="new">Terbaru</option>
+        <option value="old">Terlama</option>
+        <option value="pu">Harga ↑</option>
+        <option value="pd">Harga ↓</option>
+      </select>
+    </div>
+    <div class="chips" id="chips">
+      <button class="chip on" data-f="all">Semua</button>
+      <button class="chip" data-f="tersedia">Tersedia</button>
+      <button class="chip" data-f="booking">Booking</button>
+      <button class="chip" data-f="terjual">Terjual</button>
+    </div>
+  </header>
+  <main>
+    <div class="grid" id="grid"></div>
+    <div class="empty hidden" id="empty"></div>
+  </main>
+  <button class="fab" id="fab" aria-label="Tambah akun">+</button>
+</div>
+
+<div id="modal"></div>
+<div id="toast"></div>
+<input type="file" id="filePics" accept="image/*" multiple class="hidden">
+<input type="file" id="fileImport" accept=".json,application/json" class="hidden">
+
+<script>
+/* =========================================================
+   Stok Akun eFootball — single file, data di IndexedDB HP lu
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const PIN_LEN = 6;
+const LS_PIN = 'stok_pin_hash';
+const LS_UNLOCK = 'stok_unlocked_until';
+const UNLOCK_MIN = 30;           // auto kunci lagi setelah 30 menit
+const MAX_SIDE = 1400;           // resize screenshot biar hemat memori
+const JPG_Q = 0.82;
+
+/* ---------- util ---------- */
+const rupiah = n => (n || n === 0) && n !== '' ? 'Rp' + Number(n).toLocaleString('id-ID') : '';
+const short = n => n >= 1e6 ? (n/1e6).toFixed(n%1e6?1:0).replace('.',',') + 'jt' : n >= 1e3 ? Math.round(n/1e3) + 'rb' : String(n);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const fmtDate = t => new Date(t).toLocaleDateString('id-ID', {day:'numeric', month:'short', year:'numeric'});
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200); }
+async function sha256(s){
+  if (crypto.subtle) {
+    const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+  }
+  let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return 'x' + h; // fallback non-https
+}
+
+/* ---------- IndexedDB ---------- */
+const DB = {
+  db: null,
+  open(){ return new Promise((res, rej) => {
+    const r = indexedDB.open('stok_efootball', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('accounts', {keyPath: 'id'});
+    r.onsuccess = () => { this.db = r.result; res(); };
+    r.onerror = () => rej(r.error);
+  });},
+  tx(mode){ return this.db.transaction('accounts', mode).objectStore('accounts'); },
+  all(){ return new Promise((res, rej) => { const r = this.tx('readonly').getAll(); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); },
+  put(a){ return new Promise((res, rej) => { const r = this.tx('readwrite').put(a); r.onsuccess = () => res(); r.onerror = () => rej(r.error); }); },
+  del(id){ return new Promise((res, rej) => { const r = this.tx('readwrite').delete(id); r.onsuccess = () => res(); r.onerror = () => rej(r.error); }); },
+};
+
+/* ---------- state ---------- */
+let accounts = [];
+let filter = 'all';
+const urlCache = new Map();  // blob -> objectURL
+const imgURL = b => { if (!urlCache.has(b)) urlCache.set(b, URL.createObjectURL(b)); return urlCache.get(b); };
+
+/* =================== PIN =================== */
+let pinBuf = '', pinMode = 'enter', firstPin = '';
+function buildPad(){
+  const keys = ['1','2','3','4','5','6','7','8','9','','0','⌫'];
+  $('#pad').innerHTML = keys.map(k => k === '' ? '<span></span>' : `<button class="${k==='⌫'?'ghost':''}" data-k="${k}">${k}</button>`).join('');
+  $('#pad').onclick = e => { const k = e.target.dataset.k; if (k) pressKey(k); };
+  document.addEventListener('keydown', e => {
+    if ($('#gate').classList.contains('hidden')) return;
+    if (/^\d$/.test(e.key)) pressKey(e.key); else if (e.key === 'Backspace') pressKey('⌫');
+  });
+}
+function drawDots(){ [...$('#dots').children].forEach((d, i) => d.classList.toggle('on', i < pinBuf.length)); }
+function shake(msg){ const d = $('#dots'); d.classList.remove('shake'); void d.offsetWidth; d.classList.add('shake'); $('#gateMsg').textContent = msg; if (navigator.vibrate) navigator.vibrate(120); }
+function setGate(mode){
+  pinMode = mode; pinBuf = ''; drawDots();
+  const t = {enter:['Masukkan PIN',''], new:['Buat PIN baru',`${PIN_LEN} digit. Jangan sampai lupa ya.`], confirm:['Ulangi PIN','Ketik sekali lagi buat konfirmasi.']}[mode];
+  $('#gateTitle').textContent = t[0]; $('#gateMsg').textContent = t[1];
+}
+async function pressKey(k){
+  if (k === '⌫') { pinBuf = pinBuf.slice(0, -1); drawDots(); return; }
+  if (pinBuf.length >= PIN_LEN) return;
+  pinBuf += k; drawDots();
+  if (pinBuf.length < PIN_LEN) return;
+  const val = pinBuf;
+  await new Promise(r => setTimeout(r, 120));
+  if (pinMode === 'new') { firstPin = val; setGate('confirm'); return; }
+  if (pinMode === 'confirm') {
+    if (val !== firstPin) { setGate('new'); shake('PIN ga sama, ulang dari awal.'); return; }
+    localStorage.setItem(LS_PIN, await sha256('efb:' + val));
+    unlock(); toast('PIN tersimpan 👍'); return;
+  }
+  if (await sha256('efb:' + val) === localStorage.getItem(LS_PIN)) unlock();
+  else { pinBuf = ''; drawDots(); shake('PIN salah'); }
+}
+function unlock(){
+  sessionStorage.setItem(LS_UNLOCK, Date.now() + UNLOCK_MIN * 60000);
+  $('#gate').classList.add('hidden'); $('#app').classList.remove('hidden');
+  startApp();
+}
+function lock(){
+  sessionStorage.removeItem(LS_UNLOCK); closeModal();
+  $('#app').classList.add('hidden'); $('#gate').classList.remove('hidden'); setGate('enter');
+}
+function initGate(){
+  buildPad();
+  if (!localStorage.getItem(LS_PIN)) { setGate('new'); return; }
+  if (Number(sessionStorage.getItem(LS_UNLOCK) || 0) > Date.now()) { unlock(); return; }
+  setGate('enter');
+}
+setInterval(() => { // auto lock
+  if (!$('#app').classList.contains('hidden') && Number(sessionStorage.getItem(LS_UNLOCK) || 0) < Date.now()) lock();
+}, 30000);
+
+/* =================== APP =================== */
+let started = false;
+async function startApp(){
+  if (started) return; started = true;
+  await DB.open();
+  await reload();
+  $('#q').oninput = render;
+  $('#sort').onchange = render;
+  $('#chips').onclick = e => { const f = e.target.dataset.f; if (!f) return; filter = f; [...$('#chips').children].forEach(c => c.classList.toggle('on', c.dataset.f === f)); render(); };
+  $('#fab').onclick = () => openForm();
+  $('#btnMenu').onclick = openMenu;
+  $('#grid').onclick = e => { const c = e.target.closest('.card'); if (c) openDetail(c.dataset.id); };
+}
+async function reload(){ accounts = await DB.all(); render(); }
+
+function render(){
+  const ready = accounts.filter(a => a.status === 'tersedia');
+  $('#sAll').textContent = accounts.length;
+  $('#sReady').textContent = ready.length;
+  $('#sSold').textContent = accounts.filter(a => a.status === 'terjual').length;
+  $('#sVal').textContent = short(ready.reduce((s, a) => s + (Number(a.harga) || 0), 0));
+  $('#sub').textContent = accounts.length ? `Update terakhir ${fmtDate(Math.max(...accounts.map(a => a.updated)))}` : 'Belum ada akun';
+
+  const q = $('#q').value.trim().toLowerCase();
+  let list = accounts.filter(a => (filter === 'all' || a.status === filter) &&
+    (!q || [a.judul, a.deskripsi, a.kontak, a.kode].join(' ').toLowerCase().includes(q)));
+  const s = $('#sort').value;
+  list.sort((a, b) => s === 'new' ? b.created - a.created : s === 'old' ? a.created - b.created :
+    s === 'pu' ? (a.harga||0) - (b.harga||0) : (b.harga||0) - (a.harga||0));
+
+  const empty = $('#empty');
+  if (!list.length) {
+    empty.classList.remove('hidden');
+    empty.innerHTML = accounts.length ? '<b>🔍</b>Ga ada akun yang cocok.' : '<b>📦</b>Belum ada stok akun.<br>Tap tombol <b style="display:inline;font-size:inherit">+</b> buat nambah akun pertama.';
+  } else empty.classList.add('hidden');
+
+  $('#grid').innerHTML = list.map(a => `
+    <div class="card ${a.status === 'terjual' ? 'sold' : ''}" data-id="${a.id}">
+      <div class="thumb">
+        ${a.images?.length ? `<img src="${imgURL(a.images[0])}" alt="" loading="lazy">` : '<div class="noimg">🖼️</div>'}
+        <span class="badge b-${a.status}">${a.status}</span>
+        ${a.images?.length > 1 ? `<span class="count">📷 ${a.images.length}</span>` : ''}
+      </div>
+      <div class="info">
+        <h3>${a.kode ? `<span class="small">#${esc(a.kode)}</span> ` : ''}${esc(a.judul)}</h3>
+        ${a.harga ? `<div class="price">${rupiah(a.harga)}</div>` : ''}
+        <div class="desc">${esc(a.deskripsi)}</div>
+      </div>
+    </div>`).join('');
+}
+
+/* ---------- modal helpers ---------- */
+function openModal(html){
+  $('#modal').innerHTML = `<div class="overlay"><div class="sheet">${html}</div></div>`;
+  $('#modal .overlay').onclick = e => { if (e.target.classList.contains('overlay')) closeModal(); };
+  history.pushState({modal: 1}, '');
+}
+function closeModal(fromPop){
+  if (!$('#modal').innerHTML) return;
+  $('#modal').innerHTML = '';
+  if (!fromPop && history.state?.modal) history.back();
+}
+window.addEventListener('popstate', () => { if (!$('#lb')?.remove()) closeModal(true); });
+
+/* =================== FORM tambah/edit =================== */
+let draftImgs = [];
+function openForm(id){
+  const a = id ? accounts.find(x => x.id === id) : null;
+  draftImgs = a ? [...a.images] : [];
+  const st = a?.status || 'tersedia';
+  openModal(`
+    <div class="sheet-head"><h2>${a ? 'Edit akun' : 'Tambah akun'}</h2><button class="icon-btn" data-close>✕</button></div>
+    <label class="f">Screenshot akun (bisa pilih banyak)</label>
+    <div class="pics" id="pics"></div>
+    <div class="hint">Foto pertama jadi sampul. Tap foto buat jadikan sampul. Gambar otomatis dikecilkan biar ringan.</div>
+    <div class="row">
+      <div style="flex:2"><label class="f">Judul *</label><input class="in" id="fJudul" maxlength="90" placeholder="Contoh: Akun Messi Epic + 3jt GP" value="${esc(a?.judul)}"></div>
+      <div><label class="f">Kode</label><input class="in" id="fKode" maxlength="12" placeholder="A01" value="${esc(a?.kode)}"></div>
+    </div>
+    <label class="f">Harga (Rp)</label>
+    <input class="in" id="fHarga" inputmode="numeric" placeholder="150000" value="${a?.harga ?? ''}">
+    <div class="hint" id="hargaPrev">${rupiah(a?.harga)}</div>
+    <label class="f">Status</label>
+    <div class="seg" id="fStatus">
+      ${['tersedia','booking','terjual'].map(v => `<button type="button" data-v="${v}" class="${v===st?'on':''}">${v[0].toUpperCase()+v.slice(1)}</button>`).join('')}
+    </div>
+    <label class="f">Kontak (pembeli / penjual / nomor WA)</label>
+    <input class="in" id="fKontak" maxlength="120" placeholder="Contoh: Budi - 0812xxxx" value="${esc(a?.kontak)}">
+    <label class="f">Deskripsi</label>
+    <textarea class="in" id="fDesk" placeholder="Pemain epic, coin, GP, level, bind ke apa (Konami ID / Google / FB), dll">${esc(a?.deskripsi)}</textarea>
+    <label class="f">Catatan pribadi (login, email, dll — cuma muncul di detail)</label>
+    <textarea class="in" id="fNote" style="min-height:70px" placeholder="Opsional">${esc(a?.catatan)}</textarea>
+    <button class="btn" id="fSave">${a ? 'Simpan perubahan' : 'Simpan akun'}</button>
+  `);
+  drawPics();
+  $('[data-close]').onclick = () => closeModal();
+  $('#fStatus').onclick = e => { const v = e.target.dataset.v; if (!v) return; [...$('#fStatus').children].forEach(b => b.classList.toggle('on', b.dataset.v === v)); };
+  $('#fHarga').oninput = e => { e.target.value = e.target.value.replace(/\D/g, ''); $('#hargaPrev').textContent = rupiah(e.target.value); };
+  $('#fSave').onclick = () => saveForm(a);
+}
+function drawPics(){
+  const el = $('#pics'); if (!el) return;
+  el.innerHTML = draftImgs.map((b, i) => `<div class="pic" data-i="${i}"><img src="${imgURL(b)}">${i===0?'<span class="cover">SAMPUL</span>':''}<button class="x" data-rm="${i}">✕</button></div>`).join('')
+    + `<button class="add-pic" id="addPic">＋<small>Tambah</small></button>`;
+  el.onclick = e => {
+    if (e.target.closest('#addPic')) { $('#filePics').value = ''; $('#filePics').click(); return; }
+    const rm = e.target.dataset.rm;
+    if (rm !== undefined) { draftImgs.splice(+rm, 1); drawPics(); return; }
+    const p = e.target.closest('.pic');
+    if (p && +p.dataset.i > 0) { const [b] = draftImgs.splice(+p.dataset.i, 1); draftImgs.unshift(b); drawPics(); }
+  };
+}
+$('#filePics').onchange = async e => {
+  const files = [...e.target.files]; if (!files.length) return;
+  toast(`Memproses ${files.length} gambar…`);
+  for (const f of files) { try { draftImgs.push(await compress(f)); } catch { toast('Ada gambar yang gagal dibaca'); } }
+  drawPics();
+};
+function compress(file){
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      let {width: w, height: h} = img; const k = Math.min(1, MAX_SIDE / Math.max(w, h));
+      w = Math.round(w * k); h = Math.round(h * k);
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      c.toBlob(b => b ? res(b) : rej(), 'image/jpeg', JPG_Q);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(); };
+    img.src = url;
+  });
+}
+async function saveForm(old){
+  const judul = $('#fJudul').value.trim();
+  if (!judul) { $('#fJudul').focus(); toast('Judul wajib diisi'); return; }
+  const now = Date.now();
+  const a = {
+    id: old?.id || uid(), created: old?.created || now, updated: now,
+    judul, kode: $('#fKode').value.trim(),
+    harga: $('#fHarga').value ? Number($('#fHarga').value) : null,
+    status: $('#fStatus .on')?.dataset.v || 'tersedia',
+    kontak: $('#fKontak').value.trim(),
+    deskripsi: $('#fDesk').value.trim(),
+    catatan: $('#fNote').value.trim(),
+    images: draftImgs,
+  };
+  try { await DB.put(a); } catch (err) { toast('Gagal simpan: memori penuh?'); return; }
+  closeModal(); await reload(); toast(old ? 'Perubahan disimpan' : 'Akun ditambahkan ✅');
+}
+
+/* =================== DETAIL =================== */
+function openDetail(id){
+  const a = accounts.find(x => x.id === id); if (!a) return;
+  openModal(`
+    <div class="sheet-head"><h2>Detail akun</h2><button class="icon-btn" data-close>✕</button></div>
+    ${a.images.length ? `<div class="gal" id="gal">${a.images.map((b, i) => `<img src="${imgURL(b)}" data-i="${i}">`).join('')}</div>` : ''}
+    <div class="dtitle">${a.kode ? `<span class="small">#${esc(a.kode)}</span> ` : ''}${esc(a.judul)}</div>
+    <div class="dmeta"><span class="badge b-${a.status}">${a.status}</span>${a.harga ? `<span class="price">${rupiah(a.harga)}</span>` : ''}</div>
+    ${a.deskripsi ? `<div class="box"><h4>Deskripsi</h4><p>${esc(a.deskripsi)}</p></div>` : ''}
+    ${a.kontak ? `<div class="box"><h4>Kontak</h4><p>${esc(a.kontak)}</p></div>` : ''}
+    ${a.catatan ? `<div class="box"><h4>Catatan pribadi 🔒</h4><p>${esc(a.catatan)}</p></div>` : ''}
+    <div class="small" style="margin-bottom:12px">Dibuat ${fmtDate(a.created)} · diubah ${fmtDate(a.updated)}</div>
+    <div class="seg" id="dStatus">
+      ${['tersedia','booking','terjual'].map(v => `<button data-v="${v}" class="${v===a.status?'on':''}">${v[0].toUpperCase()+v.slice(1)}</button>`).join('')}
+    </div>
+    <div class="btn-row" style="margin-top:12px">
+      <button class="btn sec" id="dCopy">📋 Salin teks jualan</button>
+      <button class="btn sec" id="dShare">📤 Kirim foto</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn sec" id="dEdit">✏️ Edit</button>
+      <button class="btn del" id="dDel">🗑️ Hapus</button>
+    </div>
+  `);
+  $('[data-close]').onclick = () => closeModal();
+  $('#gal') && ($('#gal').onclick = e => { if (e.target.dataset.i) openLB(a.images, +e.target.dataset.i); });
+  $('#dStatus').onclick = async e => {
+    const v = e.target.dataset.v; if (!v || v === a.status) return;
+    a.status = v; a.updated = Date.now(); await DB.put(a);
+    [...$('#dStatus').children].forEach(b => b.classList.toggle('on', b.dataset.v === v));
+    $('.dmeta .badge').className = 'badge b-' + v; $('.dmeta .badge').textContent = v;
+    render(); toast('Status: ' + v);
+  };
+  $('#dEdit').onclick = () => { closeModal(); setTimeout(() => openForm(id), 50); };
+  $('#dDel').onclick = async () => {
+    if (!confirm(`Hapus "${a.judul}"? Ga bisa dibatalin.`)) return;
+    await DB.del(id); closeModal(); await reload(); toast('Akun dihapus');
+  };
+  $('#dCopy').onclick = () => copyText(salesText(a));
+  $('#dShare').onclick = () => shareAcc(a);
+}
+function salesText(a){
+  return [`🔥 ${a.judul}${a.kode ? ` [#${a.kode}]` : ''}`, a.harga ? `💰 Harga: ${rupiah(a.harga)}` : '', a.deskripsi ? `\n${a.deskripsi}` : '', `\nStatus: ${a.status.toUpperCase()}`].filter(Boolean).join('\n');
+}
+async function copyText(t){
+  try { await navigator.clipboard.writeText(t); toast('Teks disalin, tinggal paste'); }
+  catch { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('Teks disalin'); }
+}
+async function shareAcc(a){
+  const files = a.images.map((b, i) => new File([b], `${(a.kode || a.judul).replace(/[^\w-]+/g, '_')}_${i+1}.jpg`, {type: 'image/jpeg'}));
+  const data = {title: a.judul, text: salesText(a), files};
+  if (navigator.canShare && files.length && navigator.canShare({files})) {
+    try { await navigator.share(data); } catch {}
+  } else if (navigator.share) {
+    try { await navigator.share({title: a.judul, text: salesText(a)}); } catch {}
+  } else { copyText(salesText(a)); }
+}
+
+/* =================== LIGHTBOX =================== */
+function openLB(imgs, i){
+  const lb = document.createElement('div'); lb.id = 'lb';
+  lb.innerHTML = `<img><button class="lb-close">✕</button>${imgs.length > 1 ? '<button class="nav prev">‹</button><button class="nav next">›</button>' : ''}<div class="lb-n"></div>`;
+  document.body.appendChild(lb);
+  const show = () => { lb.querySelector('img').src = imgURL(imgs[i]); lb.querySelector('.lb-n').textContent = `${i+1} / ${imgs.length}`; };
+  const go = d => { i = (i + d + imgs.length) % imgs.length; show(); };
+  show();
+  lb.querySelector('.lb-close').onclick = () => lb.remove();
+  lb.querySelector('.prev')?.addEventListener('click', () => go(-1));
+  lb.querySelector('.next')?.addEventListener('click', () => go(1));
+  let x0 = null;
+  lb.addEventListener('touchstart', e => x0 = e.touches[0].clientX, {passive: true});
+  lb.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50 && imgs.length > 1) go(dx < 0 ? 1 : -1); x0 = null; });
+}
+
+/* =================== MENU: backup, PIN, kunci =================== */
+function openMenu(){
+  openModal(`
+    <div class="sheet-head"><h2>Menu</h2><button class="icon-btn" data-close>✕</button></div>
+    <button class="menu-item" id="mExport"><span>💾</span><div>Backup data<small>Unduh semua akun + screenshot jadi 1 file .json</small></div></button>
+    <button class="menu-item" id="mImport"><span>📥</span><div>Pulihkan dari backup<small>Gabungkan file backup ke HP ini</small></div></button>
+    <button class="menu-item" id="mPin"><span>🔑</span><div>Ganti PIN<small>Bikin PIN baru</small></div></button>
+    <button class="menu-item" id="mLock"><span>🔒</span><div>Kunci sekarang<small>Balik ke layar PIN</small></div></button>
+    <p class="hint" style="margin-top:14px">⚠️ Data tersimpan di browser HP ini. Jangan "Hapus data situs/cache" untuk situs ini, dan rutin backup (misal seminggu sekali) ke Google Drive.</p>
+  `);
+  $('[data-close]').onclick = () => closeModal();
+  $('#mExport').onclick = exportData;
+  $('#mImport').onclick = () => { $('#fileImport').value = ''; $('#fileImport').click(); };
+  $('#mPin').onclick = () => { localStorage.removeItem(LS_PIN); closeModal(); $('#app').classList.add('hidden'); $('#gate').classList.remove('hidden'); setGate('new'); };
+  $('#mLock').onclick = lock;
+}
+const blobToB64 = b => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); });
+const b64ToBlob = async d => (await fetch(d)).blob();
+async function exportData(){
+  if (!accounts.length) { toast('Belum ada data buat di-backup'); return; }
+  toast('Menyiapkan backup…');
+  const out = [];
+  for (const a of accounts) out.push({...a, images: await Promise.all(a.images.map(blobToB64))});
+  const blob = new Blob([JSON.stringify({app: 'stok-efootball', v: 1, at: Date.now(), accounts: out})], {type: 'application/json'});
+  const name = `backup-stok-efootball-${new Date().toISOString().slice(0, 10)}.json`;
+  const file = new File([blob], name, {type: 'application/json'});
+  if (navigator.canShare && navigator.canShare({files: [file]})) { try { await navigator.share({files: [file], title: name}); return; } catch {} }
+  const u = URL.createObjectURL(blob), l = document.createElement('a'); l.href = u; l.download = name; l.click();
+  setTimeout(() => URL.revokeObjectURL(u), 3000); toast('Backup diunduh');
+}
+$('#fileImport').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const j = JSON.parse(await f.text());
+    if (j.app !== 'stok-efootball' || !Array.isArray(j.accounts)) throw 0;
+    if (!confirm(`Pulihkan ${j.accounts.length} akun? Akun dengan ID sama akan ditimpa.`)) return;
+    for (const a of j.accounts) await DB.put({...a, images: await Promise.all((a.images || []).map(b64ToBlob))});
+    closeModal(); await reload(); toast(`${j.accounts.length} akun dipulihkan ✅`);
+  } catch { toast('File backup ga valid'); }
+};
+
+initGate();
+</script>
+</body>
+</html>
